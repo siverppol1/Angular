@@ -1,13 +1,13 @@
 @if(tasks.length === 0) {
-  <p class="empty">Aucune tache pour l'instant </p>
-}@else {
-<ul>
-@for(task of tasks;track task.id) {
-  <li>{{task.title}}</li>
-   {{ task.title | uppercase }}
-   {{ task.dueDate | date:'dd/MM/yyyy' }}
-
-}
-
-</ul>
+  <p class="empty">Aucune tâche pour l'instant</p>
+} @else {
+  <ul>
+    @for(task of tasks; track task.id) {
+      <li>
+        {{ task.title }}
+        {{ task.title | uppercase }}
+        {{ task.dueDate | date: 'dd/MM/yyyy' }}
+      </li>
+    }
+  </ul>
 }

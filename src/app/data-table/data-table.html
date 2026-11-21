@@ -1,0 +1,27 @@
+<div class="container">
+  <h3>Nombre de tâches : {{ count() }}</h3>
+
+  <button (click)="add('Tâche ' + (count() + 1))">+ Ajouter</button>
+  <button (click)="clear()">Tout vider</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Tâche</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (task of tasks(); track $index) {
+        <tr>
+          <td>{{ $index + 1 }}</td>
+          <td>{{ task }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="2">Aucune tâche.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
