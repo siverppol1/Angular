@@ -1,0 +1,6 @@
+<article class="carte">
+  <h2>{{ produit().nom }}</h2>
+  <p>{{ produit().description }}</p>
+  <strong>{{ produit().prix }} €</strong>
+  <button type="button" (click)="ajouter.emit(produit())">Ajouter au panier</button>
+</article>

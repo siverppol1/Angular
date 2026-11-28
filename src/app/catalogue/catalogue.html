@@ -1,0 +1,10 @@
+<section class="catalogue">
+  <h1>Catalogue</h1>
+  <p>Nombre d'articles : {{ totalItems() }}</p>
+  <p>Total : {{ totalSomme() }} €</p>
+  <div class="produits">
+    @for (produit of produits(); track produit.nom) {
+      <app-produit-card [produit]="produit" (ajouter)="ajouter($event)" />
+    }
+  </div>
+</section>
