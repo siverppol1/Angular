@@ -1,15 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { Header } from './header/header';
-import { Tasks } from './tasks/tasks';
-import { DataTableComponent } from './data-table/data-table';
 import { Catalogue } from './catalogue/catalogue';
+import { Footer } from './footer/footer';
 
 @Component({
   selector: 'app-root',
-  imports: [Header, Tasks, DataTableComponent, Catalogue],
+  imports: [Header, Catalogue, Footer],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
-export class App {
-  protected readonly title = signal('angular-header-app');
-}
+export class App {}

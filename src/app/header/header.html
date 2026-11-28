@@ -1,3 +1,10 @@
-<h2>{{title}}</h2>
-<button (click)="rename()">Renommer</button>
-<button [disabled]="!canDelete">Supprimer</button>
+<header class="barre">
+  <h1>Ma boutique</h1>
+  <section class="panier" aria-label="Panier">
+    <h2>Panier</h2>
+    <p>{{ totalItems() }} article(s) — {{ totalSum() | currency:'MAD':'symbol':'1.2-2' }}</p>
+    <button type="button" (click)="viderPanier()" [disabled]="totalItems() === 0">
+      Vider le panier
+    </button>
+  </section>
+</header>

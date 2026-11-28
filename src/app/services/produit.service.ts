@@ -21,4 +21,7 @@ export class ProduitService {
   ajouterAuPanier(produit: Produit): void {
     this.panier.update((articles) => [...articles, produit]);
   }
+  viderPanier(): void {
+    this.panier.set([]);
+  }
 }

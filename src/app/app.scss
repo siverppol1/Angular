@@ -1,0 +1,21 @@
+.page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
+  gap: 1rem;
+  min-height: 70vh;
+  padding: 1rem;
+}
+
+main {
+  min-width: 0;
+}
+
+@media (max-width: 700px) {
+  .page-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    display: none;
+  }
+}

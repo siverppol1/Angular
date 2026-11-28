@@ -1,0 +1,28 @@
+.barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.barre h1,
+.panier h2,
+.panier p {
+  margin: 0;
+}
+
+.panier {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  .barre,
+  .panier {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
