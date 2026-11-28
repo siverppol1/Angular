@@ -14,7 +14,7 @@ export class Catalogue {
   produits = this.produitService.produits;
   panier = this.produitService.panier;
   totalItems = computed(() => this.panier().length);
-  totalSomme = computed(() =>
+  totalSum = computed(() =>
     this.panier().reduce((somme, produit) => somme + produit.prix, 0),
   );
 
