@@ -1,14 +1,16 @@
-import { Component } from '@angular/core';
-import { Header } from '../header/header';
-import { UpperCasePipe, DatePipe } from '@angular/common';
+import { Component, model, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-tasks',
-  imports: [UpperCasePipe, DatePipe],
+  imports: [FormsModule],
   templateUrl: './tasks.html',
   styleUrl: './tasks.scss',
 })
 export class Tasks {
+  email = signal('');
+  nom = model('');
+
   tasks=[{
         id: 0,
         title: "T1",

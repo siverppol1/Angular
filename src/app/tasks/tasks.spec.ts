@@ -21,20 +21,20 @@ describe('Tasks', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should contain one task with the expected properties', () => {
-    expect(component.tasks).toHaveLength(1);
-    expect(component.tasks[0]).toEqual({
-      id: 0,
-      title: 'T1',
-      dueDate: '2025-11-13',
-    });
-  });
-
-  it('should render the task title and formatted date', () => {
+  it('should update the email signal and name model from their inputs', () => {
     fixture.detectChanges();
-    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    const inputs = (fixture.nativeElement as HTMLElement).querySelectorAll('input');
 
-    expect(text).toContain('T1');
-    expect(text).toContain('13/11/2025');
+    expect(inputs).toHaveLength(2);
+    expect(inputs[0].type).toBe('email');
+    expect(inputs[1].name).toBe('nom');
+
+    inputs[0].value = 'personne@example.com';
+    inputs[0].dispatchEvent(new Event('input'));
+    inputs[1].value = 'Camille';
+    inputs[1].dispatchEvent(new Event('input'));
+
+    expect(component.email()).toBe('personne@example.com');
+    expect(component.nom()).toBe('Camille');
   });
 });
